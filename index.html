@@ -1313,31 +1313,70 @@
       { key: "water",  name: "Water",  hex: "#ffffff", isWater: true  }
     ];
 
-    // Exact toddler-friendly color recipes
+    // Exact toddler-friendly color recipes covering all 45 1-, 2-, and 3-drop mixes
     const RECIPES = [
-      { keys: ["red"], name: "Red", hex: "#ef233c" },
+      // 1-drop base colors (also matched when all drops are identical)
+      { keys: ["red"],    name: "Red",    hex: "#ef233c" },
       { keys: ["yellow"], name: "Yellow", hex: "#ffd100" },
-      { keys: ["blue"], name: "Blue", hex: "#2563eb" },
-      { keys: ["white"], name: "White", hex: "#ffffff" },
-      { keys: ["black"], name: "Black", hex: "#212529" },
-      { keys: ["red", "yellow"], name: "Orange", hex: "#ff7b00" },
-      { keys: ["blue", "yellow"], name: "Green", hex: "#16a34a" },
-      { keys: ["blue", "red"], name: "Purple", hex: "#7e22ce" },
-      { keys: ["red", "white"], name: "Pink", hex: "#ff70a6" },
-      { keys: ["blue", "white"], name: "Light Blue", hex: "#60a5fa" },
+      { keys: ["blue"],   name: "Blue",   hex: "#2563eb" },
+      { keys: ["white"],  name: "White",  hex: "#ffffff" },
+      { keys: ["black"],  name: "Black",  hex: "#212529" },
+
+      // 2-drop equal mixes (10 combinations)
+      { keys: ["red", "yellow"],   name: "Orange",       hex: "#ff7b00" },
+      { keys: ["blue", "yellow"],  name: "Green",        hex: "#16a34a" },
+      { keys: ["blue", "red"],     name: "Purple",       hex: "#7e22ce" },
+      { keys: ["red", "white"],    name: "Pink",         hex: "#ff70a6" },
+      { keys: ["blue", "white"],   name: "Light Blue",   hex: "#60a5fa" },
       { keys: ["white", "yellow"], name: "Cream Yellow", hex: "#fef08a" },
-      { keys: ["black", "white"], name: "Gray", hex: "#9ca3af" },
-      { keys: ["blue", "red", "yellow"], name: "Brown", hex: "#78350f" }
+      { keys: ["black", "white"],  name: "Gray",         hex: "#9ca3af" },
+      { keys: ["black", "red"],    name: "Dark Red",     hex: "#991b1b" },
+      { keys: ["black", "blue"],   name: "Navy Blue",    hex: "#1e3a8a" },
+      { keys: ["black", "yellow"], name: "Olive Green",  hex: "#6b7028" },
+
+      // 3-drop distinct mixes (10 combinations)
+      { keys: ["blue", "red", "yellow"],   name: "Brown",        hex: "#78350f" },
+      { keys: ["red", "white", "yellow"],  name: "Peach",        hex: "#ffb085" },
+      { keys: ["blue", "white", "yellow"], name: "Mint Green",   hex: "#6ee7b7" },
+      { keys: ["blue", "red", "white"],    name: "Lavender",     hex: "#c084fc" },
+      { keys: ["black", "red", "yellow"],  name: "Burnt Orange", hex: "#b45309" },
+      { keys: ["black", "blue", "yellow"], name: "Forest Green", hex: "#14532d" },
+      { keys: ["black", "blue", "red"],    name: "Plum",         hex: "#581c87" },
+      { keys: ["black", "red", "white"],   name: "Dusty Rose",   hex: "#b56576" },
+      { keys: ["black", "blue", "white"],  name: "Slate Blue",   hex: "#526d82" },
+      { keys: ["black", "white", "yellow"], name: "Khaki",       hex: "#bdb266" },
+
+      // 3-drop weighted 2+1 mixes (20 combinations)
+      { keys: ["red", "red", "yellow"],    name: "Red-Orange",    hex: "#ff4d00" },
+      { keys: ["red", "yellow", "yellow"], name: "Yellow-Orange", hex: "#ffaa00" },
+      { keys: ["blue", "blue", "yellow"],  name: "Teal",          hex: "#0d9488" },
+      { keys: ["blue", "yellow", "yellow"], name: "Lime Green",   hex: "#84cc16" },
+      { keys: ["blue", "red", "red"],      name: "Magenta",       hex: "#c41e82" },
+      { keys: ["blue", "blue", "red"],     name: "Indigo",        hex: "#4338ca" },
+      { keys: ["red", "red", "white"],     name: "Rose Pink",     hex: "#f44b7a" },
+      { keys: ["red", "white", "white"],   name: "Baby Pink",     hex: "#ffb8d4" },
+      { keys: ["blue", "blue", "white"],   name: "Sky Blue",      hex: "#3f83f8" },
+      { keys: ["blue", "white", "white"],  name: "Baby Blue",     hex: "#9bc9fd" },
+      { keys: ["white", "yellow", "yellow"], name: "Lemon Yellow", hex: "#fde047" },
+      { keys: ["white", "white", "yellow"],  name: "Pale Yellow",  hex: "#fef9c3" },
+      { keys: ["black", "white", "white"],   name: "Light Gray",   hex: "#d1d5db" },
+      { keys: ["black", "black", "white"],   name: "Dark Gray",    hex: "#4b5563" },
+      { keys: ["black", "red", "red"],       name: "Crimson",      hex: "#be1e2d" },
+      { keys: ["black", "black", "red"],     name: "Maroon",       hex: "#5c1118" },
+      { keys: ["black", "blue", "blue"],     name: "Deep Blue",    hex: "#214eb8" },
+      { keys: ["black", "black", "blue"],    name: "Midnight Blue", hex: "#15224c" },
+      { keys: ["black", "yellow", "yellow"], name: "Mustard",      hex: "#b59410" },
+      { keys: ["black", "black", "yellow"],  name: "Dark Olive",   hex: "#3f4419" }
     ];
 
     const CHALLENGES = [
-      { targetName: "Orange",     hint: "Red + Yellow", hex: "#ff7b00" },
-      { targetName: "Green",      hint: "Blue + Yellow", hex: "#16a34a" },
-      { targetName: "Purple",     hint: "Red + Blue", hex: "#7e22ce" },
-      { targetName: "Pink",       hint: "Red + White", hex: "#ff70a6" },
-      { targetName: "Light Blue", hint: "Blue + White", hex: "#60a5fa" },
-      { targetName: "Gray",       hint: "Black + White", hex: "#9ca3af" },
-      { targetName: "Brown",      hint: "Red + Yellow + Blue", hex: "#78350f" }
+      { targetName: "Orange",     hint: "Red + Yellow",        hex: "#ff7b00", acceptNames: ["Orange", "Red-Orange", "Yellow-Orange"] },
+      { targetName: "Green",      hint: "Blue + Yellow",       hex: "#16a34a", acceptNames: ["Green", "Lime Green", "Teal"] },
+      { targetName: "Purple",     hint: "Red + Blue",          hex: "#7e22ce", acceptNames: ["Purple", "Magenta", "Indigo"] },
+      { targetName: "Pink",       hint: "Red + White",         hex: "#ff70a6", acceptNames: ["Pink", "Rose Pink", "Baby Pink"] },
+      { targetName: "Light Blue", hint: "Blue + White",        hex: "#60a5fa", acceptNames: ["Light Blue", "Sky Blue", "Baby Blue"] },
+      { targetName: "Gray",       hint: "Black + White",       hex: "#9ca3af", acceptNames: ["Gray", "Light Gray", "Dark Gray"] },
+      { targetName: "Brown",      hint: "Red + Yellow + Blue", hex: "#78350f", acceptNames: ["Brown"] }
     ];
 
     let mixedIngredients = [];
@@ -1455,17 +1494,36 @@
     }
 
     function slugifyColor(name) {
-      return String(name || "").toLowerCase().trim().replace(/\s+/g, "_");
+      return String(name || "").toLowerCase().trim().replace(/[\s-]+/g, "_");
     }
+
+    const COLOR_CLIP_NAMES = new Set([
+      "red", "yellow", "blue", "white", "black",
+      "orange", "green", "purple", "pink",
+      "light_blue", "cream_yellow", "gray", "brown", "ink"
+    ]);
+    const MIX_CLIP_NAMES = new Set([
+      "orange", "green", "purple", "pink",
+      "light_blue", "cream_yellow", "gray", "brown"
+    ]);
+    const CHALLENGE_CLIP_NAMES = new Set([
+      "orange", "green", "purple", "pink",
+      "light_blue", "gray", "brown"
+    ]);
+    const AVAILABLE_VOICE_CLIPS = new Set([
+      "brush_clean", "clean_water", "watercolor_mode",
+      ...[...COLOR_CLIP_NAMES].map(n => `color_${n}`),
+      ...[...MIX_CLIP_NAMES].map(n => `mix_${n}`),
+      ...[...CHALLENGE_CLIP_NAMES].flatMap(n => [`chal_${n}`, `hint_${n}`, `win_${n}`])
+    ]);
 
     function colorClipKey(name) {
-      return `color_${slugifyColor(name)}`;
+      const slug = slugifyColor(name);
+      return COLOR_CLIP_NAMES.has(slug) ? `color_${slug}` : null;
     }
 
-    const MIX_CLIP_NAMES = new Set(["orange", "green", "purple", "pink", "light_blue", "cream_yellow", "gray", "brown"]);
-
     function preloadVoiceClip(clipKey) {
-      if (!clipKey || voiceBufferCache.has(clipKey) || voiceBufferPending.has(clipKey)) return;
+      if (!clipKey || !AVAILABLE_VOICE_CLIPS.has(clipKey) || voiceBufferCache.has(clipKey) || voiceBufferPending.has(clipKey)) return;
       const promise = fetch(`audio/${clipKey}.mp3`)
         .then(res => res.ok ? res.arrayBuffer() : null)
         .then(buf => buf ? getAudioCtx().decodeAudioData(buf.slice(0)) : null)
@@ -1503,7 +1561,7 @@
 
     function speak(text, clipKey) {
       stopCurrentVoice();
-      if (!clipKey) {
+      if (!clipKey || !AVAILABLE_VOICE_CLIPS.has(clipKey)) {
         speakFallback(text);
         return;
       }
@@ -1527,6 +1585,139 @@
       } catch (e) {
         speakFallback(text);
       }
+    }
+
+    function hexToRgb(hex) {
+      const clean = String(hex || "#000000").replace("#", "");
+      const num = parseInt(clean, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    }
+
+    function rgbToHsl(r, g, b) {
+      const rn = r / 255, gn = g / 255, bn = b / 255;
+      const max = Math.max(rn, gn, bn);
+      const min = Math.min(rn, gn, bn);
+      const l = (max + min) / 2;
+      let h = 0, s = 0;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case rn: h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60; break;
+          case gn: h = ((bn - rn) / d + 2) * 60; break;
+          case bn: h = ((rn - gn) / d + 4) * 60; break;
+        }
+      }
+      return { h, s: s * 100, l: l * 100 };
+    }
+
+    function describeColor(r, g, b) {
+      const { h, s, l } = rgbToHsl(r, g, b);
+
+      // Neutral / achromatic colors
+      if (l >= 94 || (l >= 90 && s < 15)) return "White";
+      if (l <= 10 || (l <= 14 && s < 20)) return "Black";
+      if (s < 11) {
+        if (l >= 72) return "Light Gray";
+        if (l <= 38) return "Dark Gray";
+        return "Gray";
+      }
+
+      // Warm browns, tans, peach, olive, khaki
+      if (h >= 12 && h < 44) {
+        if (l < 38) return "Brown";
+        if (l < 46 && s < 55) return "Brown";
+        if (l >= 70) return "Peach";
+        if (s < 45 && l >= 46 && l < 70) return h < 26 ? "Warm Brown" : "Tan";
+      }
+      if (h >= 44 && h < 75) {
+        if (l < 42) return "Olive Green";
+        if (s < 48 && l >= 42 && l < 72) return "Khaki";
+        if (l >= 74) return "Cream Yellow";
+      }
+
+      // Pink / Dusty Rose
+      if ((h >= 322 || h < 5) && l >= 62) {
+        return l >= 80 ? "Light Pink" : "Pink";
+      }
+      if ((h >= 322 || h < 10) && s < 42 && l >= 42 && l < 62) {
+        return "Dusty Rose";
+      }
+
+      // Muted Slate Blue
+      if (h >= 195 && h < 248 && s < 35 && l >= 32 && l < 62) {
+        return "Slate Blue";
+      }
+
+      const isDark = l < 36;
+      const isLight = l >= 70;
+
+      if (h < 8 || h >= 342) {
+        return isDark ? "Dark Red" : "Red";
+      }
+      if (h < 25) {
+        if (isDark) return "Burnt Orange";
+        if (isLight) return "Peach";
+        return "Red-Orange";
+      }
+      if (h < 42) {
+        if (isDark) return "Brown";
+        if (isLight) return "Peach";
+        return "Orange";
+      }
+      if (h < 50) {
+        if (isDark) return "Mustard";
+        if (isLight) return "Cream Yellow";
+        return "Yellow-Orange";
+      }
+      if (h < 68) {
+        if (isDark) return "Olive Green";
+        if (isLight) return "Cream Yellow";
+        return "Yellow";
+      }
+      if (h < 105) {
+        if (isDark) return "Olive Green";
+        if (isLight) return "Light Green";
+        return "Lime Green";
+      }
+      if (h < 158) {
+        if (isDark) return "Forest Green";
+        if (isLight) return "Mint Green";
+        return "Green";
+      }
+      if (h < 195) {
+        if (isDark) return "Dark Teal";
+        if (isLight) return "Light Teal";
+        return "Teal";
+      }
+      if (h < 242) {
+        if (l < 38) return "Navy Blue";
+        if (isLight) return "Light Blue";
+        return "Blue";
+      }
+      if (h < 268) {
+        if (isDark) return "Plum";
+        if (isLight) return "Lavender";
+        return "Indigo";
+      }
+      if (h < 305) {
+        if (isDark) return "Plum";
+        if (isLight) return "Lavender";
+        return "Purple";
+      }
+      if (isDark) return "Plum";
+      if (isLight) return "Pink";
+      return "Magenta";
+    }
+
+    function blendWatercolorRgb(hex1, hex2, alpha) {
+      const c1 = hexToRgb(hex1);
+      const c2 = hexToRgb(hex2);
+      return [0, 1, 2].map(i => {
+        const p1 = 255 * (1 - alpha) + c1[i] * alpha;
+        const p2 = 255 * (1 - alpha) + c2[i] * alpha;
+        return Math.round((p1 * p2) / 255);
+      });
     }
 
     // Build Watercolour Pans
@@ -1576,15 +1767,21 @@
       const currEl = document.getElementById("wcCurrCircle");
       const labelEl = document.getElementById("wcCurrentLabel");
 
+      const previewAlpha = Math.min(0.85, watercolorAlpha + 0.15);
+
       prevEl.style.backgroundColor = wcPrevColor.hex;
-      prevEl.style.opacity = Math.min(0.85, watercolorAlpha + 0.15);
+      prevEl.style.opacity = previewAlpha;
 
       currEl.style.backgroundColor = wcColor.isWater ? "#bae6fd" : wcColor.hex;
-      currEl.style.opacity = wcColor.isWater ? 0.55 : Math.min(0.85, watercolorAlpha + 0.15);
+      currEl.style.opacity = wcColor.isWater ? 0.55 : previewAlpha;
 
-      labelEl.textContent = wcColor.isWater
-        ? "Clean Water Wash (Softens colors)"
-        : `${wcColor.name} + ${wcPrevColor.name} overlap`;
+      if (wcColor.isWater) {
+        labelEl.textContent = "Clean Water Wash (Softens colors)";
+      } else {
+        const [r, g, b] = blendWatercolorRgb(wcPrevColor.hex, wcColor.hex, previewAlpha);
+        const blendName = describeColor(r, g, b);
+        labelEl.textContent = `${wcColor.name} + ${wcPrevColor.name} → ${blendName}`;
+      }
 
       updateStrokeCanvasStyle();
     }
@@ -1642,10 +1839,12 @@
         speak(result.name, colorClipKey(result.name));
       }
 
-      // Check Color Lab Challenge
+      // Check Color Lab Challenge (forgiving for weighted shades of the target color)
       if (mode === "lab" && !challengeSolved) {
         const target = CHALLENGES[currentChallengeIdx];
-        if (result.name === target.targetName) {
+        const isMatch = result.name === target.targetName ||
+          (Array.isArray(target.acceptNames) && target.acceptNames.includes(result.name));
+        if (isMatch) {
           challengeSolved = true;
           solvedChallenges.add(currentChallengeIdx);
           updateLabScore();
@@ -1658,7 +1857,10 @@
           playTone(523.25, 0.18, 0);
           playTone(659.25, 0.18, 0.14);
           playTone(783.99, 0.35, 0.28);
-          showToast(`You made ${target.targetName}! 🎉`, "Try painting on the right or tap Next Challenge!");
+          const subMsg = result.name === target.targetName
+            ? "Try painting on the right or tap Next Challenge!"
+            : `Awesome ${result.name}! Try painting on the right or tap Next Challenge!`;
+          showToast(`You made ${target.targetName}! 🎉`, subMsg);
           setTimeout(() => {
             speak(`Hooray! You made ${target.targetName}!`, `win_${slugifyColor(target.targetName)}`);
           }, 900);
@@ -1667,15 +1869,22 @@
     }
 
     function computeMixedColor(ingredients) {
-      const uniqueSorted = [...new Set(ingredients)].sort();
+      if (!ingredients || ingredients.length === 0) {
+        return { name: "Empty Bowl", hex: "#f1f3f5" };
+      }
+
+      const canonical = new Set(ingredients).size === 1
+        ? [ingredients[0]]
+        : [...ingredients].sort();
+
       const exact = RECIPES.find(r =>
-        r.keys.length === uniqueSorted.length &&
-        r.keys.every((val, idx) => val === uniqueSorted[idx])
+        r.keys.length === canonical.length &&
+        r.keys.every((val, idx) => val === canonical[idx])
       );
 
       if (exact) return exact;
 
-      // Fallback RGB average for unusual 3-color blends
+      // Fallback RGB average + HSL description for any unmapped blend
       let r = 0, g = 0, b = 0;
       ingredients.forEach(k => {
         r += BASE_COLORS[k].rgb[0];
@@ -1686,7 +1895,7 @@
       r = Math.round(r / n);
       g = Math.round(g / n);
       b = Math.round(b / n);
-      return { name: "Muddy Brown", hex: `rgb(${r}, ${g}, ${b})` };
+      return { name: describeColor(r, g, b), hex: `rgb(${r}, ${g}, ${b})` };
     }
 
     function rinseBrush(silent = false) {
